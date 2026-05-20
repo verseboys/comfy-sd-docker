@@ -1,0 +1,62 @@
+# =============================================================================
+# 数据目录与代码分离（可选，Linux / Windows / macOS 通用）
+# =============================================================================
+# 默认 HOST_DATA_DIR=./data、HOST_OUTPUT_DIR=./output 是「相对本文件所在目录」的路径。
+# 若希望模型、缓存、配置不跟代码混在一起，在与此文件同目录创建 .env，例如：
+#
+#   HOST_DATA_DIR=D:/sd-data
+#   HOST_OUTPUT_DIR=D:/sd-output
+#
+# 容器内固定挂载为 /data、/output。目录结构见 doc/install.md。
+# 下方 volumes 使用 long bind，避免 Windows 下路径被误解析。
+# =============================================================================
+
+x-base_service: &base_service
+    ports:
+      - "${WEBUI_PORT:-7860}:7860"
+    volumes:
+      - &v1
+        type: bind
+        source: ${HOST_DATA_DIR:-./data}
+        target: /data
+      - &v2
+        type: bind
+        source: ${HOST_OUTPUT_DIR:-./output}
+        target: /output
+    stop_signal: SIGKILL
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+              - driver: nvidia
+                device_ids: ['0']
+                capabilities: [compute, utility]
+
+name: comfy-sd-docker
+
+services:
+  download:
+    build: ./services/download/
+    profiles: ["download"]
+    volumes:
+      - *v1
+
+  comfy: &comfy
+    <<: *base_service
+    profiles: ["comfy"]
+    build:
+      context: ./services/comfy/
+      args:
+        COMFYUI_REPO_URL: ${COMFYUI_REPO_URL:-https://github.com/comfyanonymous/ComfyUI.git}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-}
+    image: sd-comfy:8
+    environment:
+      - CLI_ARGS=
+
+  comfy-cpu:
+    <<: *comfy
+    profiles: ["comfy-cpu"]
+    deploy: {}
+    environment:
+      - CLI_ARGS=--cpu

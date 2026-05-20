@@ -1,0 +1,12 @@
+/.devcontainer
+/docker-compose.override.yml
+
+# VSCode specific
+*.code-workspace
+/.vscode
+
+# Runtime data (keep directory placeholders only)
+/data/*
+!/data/.gitignore
+/output/*
+!/output/.gitignore
