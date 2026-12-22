@@ -3,7 +3,8 @@ FROM pytorch/pytorch:2.14.1-cuda13.0-cudnn9-runtime
 ENV DEBIAN_FRONTEND=noninteractive PIP_PREFER_BINARY=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends git \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /usr/lib/python*/EXTERNALLY-MANAGED
 
 # 国内网络可传 build-arg：PIP_INDEX_URL（如清华 PyPI）、COMFYUI_REPO_URL（Git 镜像，需仍指向同一仓库）
 ARG COMFYUI_REPO_URL=https://github.com/comfyanonymous/ComfyUI.git
@@ -29,7 +30,7 @@ WORKDIR ${ROOT}
 COPY . /docker/
 RUN chmod u+x /docker/entrypoint.sh && cp /docker/extra_model_paths.yaml ${ROOT}
 
-ENV NVIDIA_VISIBLE_DEVICES=all PYTHONPATH="${PYTHONPATH}:${PWD}" CLI_ARGS=""
+ENV NVIDIA_VISIBLE_DEVICES=all PYTHONPATH="/stable-diffusion" CLI_ARGS=""
 EXPOSE 7860
 
 LABEL org.opencontainers.image.source="https://github.com/verseboys/comfy-sd-docker" \
