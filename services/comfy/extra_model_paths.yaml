@@ -14,6 +14,9 @@ a111:
   controlnet: models/ControlNet
   gligen: models/GLIGEN
   clip: models/CLIPEncoder
+  text_encoders: models/CLIPEncoder
+  diffusion_models: models/diffusion_models
+  unet: models/diffusion_models
   embeddings: embeddings
 
   custom_nodes: config/comfy/custom_nodes

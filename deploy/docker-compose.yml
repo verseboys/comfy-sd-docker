@@ -1,0 +1,30 @@
+# 服务器部署：拉取 GitHub Packages 私有镜像，不在部署机构建。
+# IMAGE 写在 deploy/.env，例如 ghcr.io/verseboys/comfy-sd-docker:v0.49.3
+# 192.168.2.21 没有 nvidia-container-toolkit，请用 deploy/up.sh 启动（GPU 设备直通）。
+
+name: comfy-sd-docker
+
+services:
+  comfy:
+    image: ${IMAGE:?set IMAGE in deploy/.env}
+    pull_policy: always
+    container_name: comfy-sd
+    ports:
+      - "${WEBUI_PORT:-7860}:7860"
+    volumes:
+      - type: bind
+        source: ${HOST_DATA_DIR:-../data}
+        target: /data
+      - type: bind
+        source: ${HOST_OUTPUT_DIR:-../output}
+        target: /output
+    environment:
+      - CLI_ARGS=
+    restart: unless-stopped
+    shm_size: 2gb
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/system_stats', timeout=5)"]
+      interval: 30s
+      timeout: 8s
+      retries: 5
+      start_period: 120s

@@ -29,6 +29,8 @@ docker compose --profile comfy-cpu up --build
 
 浏览器访问 **http://127.0.0.1:7860**（端口可用环境变量 `WEBUI_PORT` 修改）。
 
+推送 `v*` tag 后，GitHub Actions 会构建并推送私有镜像 `ghcr.io/verseboys/comfy-sd-docker:<tag>`。服务器部署见 [`deploy/up.sh`](./deploy/up.sh)，镜像名写在 `deploy/.env`（模板 [`deploy/.env.example`](./deploy/.env.example)）。
+
 ## 数据目录
 
 | 变量 | 默认 | 容器内 |

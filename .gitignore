@@ -1,5 +1,7 @@
 /.devcontainer
 /docker-compose.override.yml
+.env
+deploy/.env
 
 # VSCode specific
 *.code-workspace
