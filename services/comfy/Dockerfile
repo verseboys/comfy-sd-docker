@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
   git clone "${COMFYUI_REPO_URL}" "${ROOT}" && \
   cd "${ROOT}" && \
   git checkout master && \
-  git reset --hard 30c259cac8c08ff8d015f9aff3151cb525c9b702 && \
+  git reset --hard a75193d3fb7218b5bc53d8be6f2542a6cbcc5def && \
   if [ -n "${PIP_INDEX_URL}" ]; then \
     pip install -i "${PIP_INDEX_URL}" -r requirements.txt && \
     pip install -i "${PIP_INDEX_URL}" gitpython; \
