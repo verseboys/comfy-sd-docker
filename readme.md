@@ -5,9 +5,11 @@
 ## 文档
 
 - [安装说明（中文）](./doc/install.md)
+- [域名访问与登录保护](./doc/domain-install.md)
 - [ComfyUI 推荐插件与使用说明](./doc/comfy-plugins.md)
 - [ComfyUI REST API 参考](./doc/comfy-api.md)
 - [模型下载](./doc/models-download.md)
+- [图片与模型对接 MinIO 对象存储](./doc/object-storage.md)
 - [故障排查：报错与解决方案](./doc/troubleshooting.md)
 - [版本记录](./version.md)
 - Windows：将 `data` 联接到 E 盘等 — [`doc/win-junction-data.ps1`](./doc/win-junction-data.ps1)（说明见安装文档）
