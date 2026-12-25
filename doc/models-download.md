@@ -54,7 +54,38 @@ v1-5-pruned-emaonly.ckpt
 
 ---
 
-## 方式三：命令行下载到正确路径（示例）
+## 方式三：下载 Mix Studio 的 Krea 2 基础模型
+
+Mix Studio 的 Krea 2 图像工作流需要以下三个模型：
+
+| 模型 | 容器内目标目录 |
+| --- | --- |
+| `krea2_turbo_fp8_scaled.safetensors` | `/data/models/diffusion_models/` |
+| `Huihui-Qwen3-VL-4B-Instruct-abliterated-fp8_scaled.safetensors` | `/data/models/CLIPEncoder/` |
+| `qwen_image_vae.safetensors` | `/data/models/VAE/` |
+
+在 `comfy-sd-docker` 根目录执行：
+
+```bash
+docker compose --profile download-krea2 up --build
+```
+
+下载服务支持断点续传；已存在且非空的文件会自动跳过。完成后重启或刷新 ComfyUI，使其重新读取模型列表。
+
+此命令使用项目内的 `services/download/download-krea2-models.sh`，下载地址与 Mix Studio 的依赖安装器保持一致。
+
+服务器需要经过代理时，可以这样执行（示例代理为 `192.168.2.198:7897`）：
+
+```bash
+DOWNLOAD_PROXY=http://192.168.2.198:7897 \
+HTTP_PROXY=http://192.168.2.198:7897 \
+HTTPS_PROXY=http://192.168.2.198:7897 \
+docker compose --profile download-krea2 up --build
+```
+
+---
+
+## 方式四：命令行下载到正确路径（示例）
 
 在宿主机上把 URL 与目标路径换成你的实际地址；以下为 **默认 `HOST_DATA_DIR=./data`** 且已在项目目录时的示例：
 

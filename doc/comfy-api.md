@@ -91,4 +91,5 @@
 ## 相关文档
 
 - [安装说明](./install.md)
+- [域名访问、登录保护与文件访问](./domain-install.md)
 - [ComfyUI 插件](./comfy-plugins.md)

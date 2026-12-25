@@ -42,6 +42,13 @@ services:
     volumes:
       - *v1
 
+  download-krea2:
+    build: ./services/download/
+    profiles: ["download-krea2"]
+    entrypoint: ["/docker/download-krea2-models.sh"]
+    volumes:
+      - *v1
+
   comfy: &comfy
     <<: *base_service
     profiles: ["comfy"]
